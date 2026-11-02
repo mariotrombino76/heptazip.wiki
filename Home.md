@@ -1,3 +1,5 @@
+<p align="center"><img alt="Heptazip" src="https://raw.githubusercontent.com/mariotrombino76/heptazip/develop/docs/logo/heptazip-logo.svg" width="420"></p>
+
 # Heptazip
 
 **Heptazip** è un fork moderno e ad alte prestazioni di [7-Zip](https://www.7-zip.org)

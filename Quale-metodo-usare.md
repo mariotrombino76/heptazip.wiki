@@ -6,7 +6,7 @@ grandezza, non un confronto al megabyte.
 
 | Metodo | Comando | Rapporto | Compressione | Decompressione | Quando |
 |---|---|---|---|---|---|
-| LZMA2 | `-mx5` (default) | 23,19% | 15,5 MB/s | 560 MB/s | archivi da conservare, compatibili con ogni 7-Zip |
+| LZMA2 | `-mx5` (default) | 23,22% | 15,5 MB/s | 560 MB/s | archivi da conservare, compatibili con ogni 7-Zip |
 | LZMA2 | `-mx9` | 22,97% | 5 MB/s | ~150 MB/s | il rapporto massimo |
 | brotli | `-m0=brotli -mx11` | 23,66% | 2,8 MB/s | 1,1 GB/s (20 thread) | si comprime una volta, si estrae molte volte |
 | brotli | `-m0=brotli -mx5` | 28,28% | 231 MB/s | ~2 GB/s (20 thread) | equilibrato |
@@ -19,5 +19,6 @@ grandezza, non un confronto al megabyte.
   7-Zip; zstd e brotli con Heptazip e 7-Zip-zstd; FLOAT solo con Heptazip.
 - **Livelli**: `-mx0`..`-mx9` (zstd fino a 22, brotli fino a 11).
 - **LZMA2 dal livello 5**: dimensione parola 64 (come xz) e blocchi grandi quanto il
-  dizionario, così la decompressione usa più thread: `-mx5` comprime meglio e più in
+  dizionario del livello (a `-mx5` 32 MiB, con dizionario di 16 MiB per risparmiare
+  memoria), così la decompressione usa più thread: `-mx5` comprime meglio e più in
   fretta di xz -6 e decomprime al 94% della sua velocità; gli archivi restano standard.

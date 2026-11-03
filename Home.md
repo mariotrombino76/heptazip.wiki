@@ -16,7 +16,7 @@ Windows con il motore di Heptazip.
 
 | | Heptazip | 7-Zip 26.05 |
 |---|---|---|
-| LZMA2 `-mx5` (silesia, 20 thread) | **23,19% a 15,5 MB/s**, decompressione **560 MB/s** | 23,40% a 9,2 MB/s, 159 MB/s |
+| LZMA2 `-mx5` (silesia, 20 thread) | **23,22% a 15,5 MB/s**, decompressione **560 MB/s** | 23,40% a 9,2 MB/s, 159 MB/s |
 | gzip/zip `-mx5` | **30,61% a 104 MB/s** | 30,96% a 12 MB/s |
 | gzip `-mx3` | **31,85% a 820 MB/s** | — (pigz -6: 32,20% a 332 MB/s) |
 | Decompressione Deflate (1 thread) | **~800 MB/s** | ~300 MB/s |

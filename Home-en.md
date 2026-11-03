@@ -16,7 +16,7 @@ Heptazip engine.
 
 | | Heptazip | 7-Zip 26.05 |
 |---|---|---|
-| LZMA2 `-mx5` (silesia, 20 threads) | **23.19% at 15.5 MB/s**, decompression **560 MB/s** | 23.40% at 9.2 MB/s, 159 MB/s |
+| LZMA2 `-mx5` (silesia, 20 threads) | **23.22% at 15.5 MB/s**, decompression **560 MB/s** | 23.40% at 9.2 MB/s, 159 MB/s |
 | gzip/zip `-mx5` | **30.61% at 104 MB/s** | 30.96% at 12 MB/s |
 | gzip `-mx3` | **31.85% at 820 MB/s** | — (pigz -6: 32.20% at 332 MB/s) |
 | Deflate decompression (1 thread) | **~800 MB/s** | ~300 MB/s |

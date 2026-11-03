@@ -24,7 +24,7 @@ Macchina: i7-12700H (20 thread), file su `/dev/shm`.
 | **Heptazip `-mx1`** | 27,88% | **197 MB/s** | **933 MB/s** |
 | 7-Zip 26.05 `-mx1` | 27,88% | 189 MB/s | 604 MB/s |
 | xz -1 -T0 | 27,74% | 112 MB/s | 894 MB/s |
-| **Heptazip `-mx5`** | **23,19%** | **15,5 MB/s** | 560 MB/s |
+| **Heptazip `-mx5`** | **23,22%** | **15,5 MB/s** | 560 MB/s |
 | 7-Zip 26.05 `-mx5` | 23,40% | 9,2 MB/s | 159 MB/s |
 | xz -6 -T0 | 23,35% | 13,3 MB/s | **595 MB/s** |
 | **Heptazip `-mx9`** | **22,97%** | **5,0 MB/s** | 148 MB/s |
@@ -32,8 +32,8 @@ Macchina: i7-12700H (20 thread), file su `/dev/shm`.
 | xz -9 -T0 | 23,01% | 2,9 MB/s | **156 MB/s** |
 
 Gli archivi `.7z` di Heptazip e di 7-Zip ai livelli `-mx1` e `-mx9` sono identici byte per
-byte; a `-mx5` Heptazip usa dimensione parola 64 e blocchi pari al dizionario (32 MiB),
-e l'archivio resta leggibile da ogni 7-Zip.
+byte; a `-mx5` Heptazip usa dimensione parola 64, blocchi da 32 MiB e un dizionario di 16 MiB
+(metà della memoria di compressione), e l'archivio resta leggibile da ogni 7-Zip.
 
 ## Cosa rende Heptazip più veloce
 
@@ -43,6 +43,7 @@ e l'archivio resta leggibile da ogni 7-Zip.
 - **brotli e zstd** nei `.7z`, con frame compressi e decompressi in parallelo.
 - **FLOAT**: un metodo per i pesi dei modelli AI (Huffman sugli esponenti, rANS a
   contesti per i GGUF quantizzati).
-- **LZMA2**: decoder assembly attivo di default, dal livello 5 blocchi pari al dizionario
-  (più thread in decompressione) e dimensione parola 64.
+- **LZMA2**: decoder assembly attivo di default, dal livello 5 blocchi pari al dizionario del livello
+  (più thread in decompressione) e dimensione parola 64; a `-mx5` dizionario di 16 MiB
+  nei blocchi da 32 MiB.
 - CRC32 con PCLMULQDQ, match finder ottimizzati.

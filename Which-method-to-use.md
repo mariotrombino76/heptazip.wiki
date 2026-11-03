@@ -6,7 +6,7 @@ compression and decompression (Deflate on one thread), market benchmark of
 
 | Method | Command | Ratio | Compression | Decompression | When |
 |---|---|---|---|---|---|
-| LZMA2 | `-mx5` (default) | 23.19% | 15.5 MB/s | 560 MB/s | archives to keep, compatible with any 7-Zip |
+| LZMA2 | `-mx5` (default) | 23.22% | 15.5 MB/s | 560 MB/s | archives to keep, compatible with any 7-Zip |
 | LZMA2 | `-mx9` | 22.97% | 5 MB/s | ~150 MB/s | the maximum ratio |
 | brotli | `-m0=brotli -mx11` | 23.66% | 2.8 MB/s | 1.1 GB/s (20 threads) | compress once, extract many times |
 | brotli | `-m0=brotli -mx5` | 28.28% | 231 MB/s | ~2 GB/s (20 threads) | balanced |
@@ -18,6 +18,7 @@ compression and decompression (Deflate on one thread), market benchmark of
 - **Compatibility**: LZMA2, Deflate and the other standard methods open with any
   7-Zip; zstd and brotli with Heptazip and 7-Zip-zstd; FLOAT only with Heptazip.
 - **Levels**: `-mx0`..`-mx9` (zstd up to 22, brotli up to 11).
-- **LZMA2 from level 5**: word size 64 (like xz) and blocks as large as the dictionary,
-  so decompression uses more threads: `-mx5` compresses better and faster than xz -6
+- **LZMA2 from level 5**: word size 64 (like xz) and blocks as large as the dictionary
+  of the level (32 MiB at `-mx5`, with a 16 MiB dictionary to save memory), so
+  decompression uses more threads: `-mx5` compresses better and faster than xz -6
   and decompresses at 94% of its speed; the archives stay standard.

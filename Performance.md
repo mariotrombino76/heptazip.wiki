@@ -17,6 +17,24 @@ Machine: i7-12700H (20 threads), files on `/dev/shm`.
 | libdeflate -6 (1 thread) | 31.85% | 139 MB/s | 806 MB/s |
 | gzip -6 | 32.19% | 38 MB/s | 245 MB/s |
 
+## LZMA2 (silesia, 212 MB, 20 threads)
+
+| | Ratio | Compression | Decompression |
+|---|---|---|---|
+| **Heptazip `-mx1`** | 27.88% | **197 MB/s** | **933 MB/s** |
+| 7-Zip 26.05 `-mx1` | 27.88% | 189 MB/s | 604 MB/s |
+| xz -1 -T0 | 27.74% | 112 MB/s | 894 MB/s |
+| **Heptazip `-mx5`** | **23.19%** | **15.5 MB/s** | 560 MB/s |
+| 7-Zip 26.05 `-mx5` | 23.40% | 9.2 MB/s | 159 MB/s |
+| xz -6 -T0 | 23.35% | 13.3 MB/s | **595 MB/s** |
+| **Heptazip `-mx9`** | **22.97%** | **5.0 MB/s** | 148 MB/s |
+| 7-Zip 26.05 `-mx9` | 22.97% | 4.5 MB/s | 104 MB/s |
+| xz -9 -T0 | 23.01% | 2.9 MB/s | **156 MB/s** |
+
+Heptazip's and 7-Zip's `.7z` archives at `-mx1` and `-mx9` are byte-for-byte identical;
+at `-mx5` Heptazip uses word size 64 and blocks equal to the dictionary (32 MiB), and the
+archive still opens with any 7-Zip.
+
 ## What makes Heptazip faster
 
 - **Parallel block Deflate**, compressed by libdeflate, in a single standard stream.
@@ -25,4 +43,6 @@ Machine: i7-12700H (20 threads), files on `/dev/shm`.
 - **brotli and zstd** in `.7z`, with frames compressed and decompressed in parallel.
 - **FLOAT**: a method for AI model weights (Huffman on the exponents, context-based
   rANS for quantized GGUF files).
-- CRC32 with PCLMULQDQ, optimized match finders, assembly enabled by default.
+- **LZMA2**: assembly decoder enabled by default, from level 5 blocks equal to the
+  dictionary (more threads in decompression) and word size 64.
+- CRC32 with PCLMULQDQ, optimized match finders.

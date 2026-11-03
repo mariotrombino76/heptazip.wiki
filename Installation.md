@@ -1,9 +1,22 @@
 # Installation
 
-There are no packages yet: Heptazip is built from source (Linux) or downloaded from
-the CI (Windows). The command-line program is called `7zz`, as in 7-Zip.
+Packages are in the GitHub [releases](https://github.com/mariotrombino76/heptazip/releases/latest), with `SHA256SUMS`. The command-line
+program is called `7zz`, as in 7-Zip.
 
 ## Linux
+
+### Package
+
+`heptazip-<version>-linux-x64.tar.xz` contains a static `7zz` for x86-64, with the
+assembly routines:
+
+```sh
+tar -xJf heptazip-26.05-m1-linux-x64.tar.xz
+sudo install -m 755 heptazip-26.05-m1-linux-x64/7zz /usr/local/bin/7zz
+7zz                                 # banner and help
+```
+
+### From source
 
 You need CMake (3.20+), GCC 13+ or Clang 18+, and Python 3 (for the tests).
 
@@ -27,12 +40,10 @@ To use Heptazip from desktop archive managers, see [[Compatibility]].
 
 ### Full version (GUI)
 
-1. On GitHub open **Actions**, pick the latest successful **CI** run on the `develop`
-   branch, and download the **heptazip-windows-x64-msvc** artifact at the bottom of
-   the page (requires GitHub access).
+1. Download `heptazip-<version>-windows-x64.zip` from the [releases](https://github.com/mariotrombino76/heptazip/releases/latest).
 2. Extract the zip into a folder: `7zFM.exe` (file manager), `7zG.exe` (compression
    dialogs), `7z.exe` (command line), `7z.dll` (codecs), `7-zip.dll` (Explorer
-   menu). All files must stay in the same folder.
+   menu) and the standalone `7zz.exe`. All files must stay in the same folder.
 3. Run `7zFM.exe`. The executables are not signed: Windows SmartScreen asks for
    confirmation ("More info" → "Run anyway").
 
@@ -41,7 +52,8 @@ codecs, file associations and the Explorer extension are kept separate.
 
 ### Command line only
 
-The **7zz-windows-x64-mingw** artifact contains `7zz.exe`, a single static executable.
+`7zz.exe`, in the same zip, is a single static executable: copy it wherever you need it.
+The builds of every push are also among the **Actions** (CI) artifacts on `develop`.
 
 ### Building on Windows
 

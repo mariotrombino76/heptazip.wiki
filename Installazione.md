@@ -1,9 +1,22 @@
 # Installazione
 
-Non ci sono ancora pacchetti: Heptazip si compila dai sorgenti (Linux) o si scarica
-dalla CI (Windows). Il programma da riga di comando si chiama `7zz`, come in 7-Zip.
+I pacchetti sono nelle [release](https://github.com/mariotrombino76/heptazip/releases/latest) su GitHub, con le somme `SHA256SUMS`. Il programma
+da riga di comando si chiama `7zz`, come in 7-Zip.
 
 ## Linux
+
+### Pacchetto
+
+`heptazip-<versione>-linux-x64.tar.xz` contiene `7zz` statico per x86-64, con le routine
+assembly:
+
+```sh
+tar -xJf heptazip-26.05-m1-linux-x64.tar.xz
+sudo install -m 755 heptazip-26.05-m1-linux-x64/7zz /usr/local/bin/7zz
+7zz                                 # banner e aiuto
+```
+
+### Dai sorgenti
 
 Servono CMake (3.20+), GCC 13+ o Clang 18+ e Python 3 (per i test).
 
@@ -27,12 +40,10 @@ Per usare Heptazip dai gestori di archivi del desktop vedi [[Compatibilità]].
 
 ### Versione completa (GUI)
 
-1. Su GitHub apri **Actions**, l'ultima esecuzione **CI** riuscita sul branch
-   `develop`, e scarica in fondo l'artefatto **heptazip-windows-x64-msvc** (serve
-   l'accesso a GitHub).
+1. Scarica `heptazip-<versione>-windows-x64.zip` dalle [release](https://github.com/mariotrombino76/heptazip/releases/latest).
 2. Estrai lo zip in una cartella: `7zFM.exe` (file manager), `7zG.exe` (finestre di
    compressione), `7z.exe` (riga di comando), `7z.dll` (codec), `7-zip.dll` (menu di
-   Explorer). Tutti i file devono restare nella stessa cartella.
+   Explorer) e `7zz.exe` (a sé stante). Tutti i file devono restare nella stessa cartella.
 3. Avvia `7zFM.exe`. Gli eseguibili non sono firmati: Windows SmartScreen chiede
    conferma ("Ulteriori informazioni" → "Esegui comunque").
 
@@ -41,7 +52,8 @@ associazioni dei file ed estensione di Explorer sono separati.
 
 ### Solo riga di comando
 
-L'artefatto **7zz-windows-x64-mingw** contiene `7zz.exe`, un unico eseguibile statico.
+`7zz.exe`, nello stesso zip, è un unico eseguibile statico: basta copiarlo dove serve.
+Le build di ogni push sono anche tra gli artefatti di **Actions** (CI) su `develop`.
 
 ### Compilare su Windows
 

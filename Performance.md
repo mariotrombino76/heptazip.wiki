@@ -27,13 +27,15 @@ Machine: i7-12700H (20 threads), files on `/dev/shm`.
 | **Heptazip `-mx5`** | **23.22%** | **15.5 MB/s** | 560 MB/s |
 | 7-Zip 26.05 `-mx5` | 23.40% | 9.2 MB/s | 159 MB/s |
 | xz -6 -T0 | 23.35% | 13.3 MB/s | **595 MB/s** |
-| **Heptazip `-mx9`** | **22.97%** | **5.0 MB/s** | 148 MB/s |
+| **Heptazip `-mx9`** | **22.97%** | **8.1 MB/s** | 148 MB/s |
 | 7-Zip 26.05 `-mx9` | 22.97% | 4.5 MB/s | 104 MB/s |
 | xz -9 -T0 | 23.01% | 2.9 MB/s | **156 MB/s** |
 
 Heptazip's and 7-Zip's `.7z` archives at `-mx1` and `-mx9` are byte-for-byte identical;
 at `-mx5` Heptazip uses word size 64, 32 MiB blocks and a 16 MiB dictionary (half the
 compression memory), and the archive still opens with any 7-Zip.
+With a single block in flight (medium files, `-mx9`, plain LZMA) the match finder runs on
+several threads with identical archives: `-mx9` from 5.0 to 8.1 MB/s.
 
 ## What makes Heptazip faster
 

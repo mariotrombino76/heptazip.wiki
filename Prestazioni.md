@@ -27,13 +27,15 @@ Macchina: i7-12700H (20 thread), file su `/dev/shm`.
 | **Heptazip `-mx5`** | **23,22%** | **15,5 MB/s** | 560 MB/s |
 | 7-Zip 26.05 `-mx5` | 23,40% | 9,2 MB/s | 159 MB/s |
 | xz -6 -T0 | 23,35% | 13,3 MB/s | **595 MB/s** |
-| **Heptazip `-mx9`** | **22,97%** | **5,0 MB/s** | 148 MB/s |
+| **Heptazip `-mx9`** | **22,97%** | **8,1 MB/s** | 148 MB/s |
 | 7-Zip 26.05 `-mx9` | 22,97% | 4,5 MB/s | 104 MB/s |
 | xz -9 -T0 | 23,01% | 2,9 MB/s | **156 MB/s** |
 
 Gli archivi `.7z` di Heptazip e di 7-Zip ai livelli `-mx1` e `-mx9` sono identici byte per
 byte; a `-mx5` Heptazip usa dimensione parola 64, blocchi da 32 MiB e un dizionario di 16 MiB
 (metà della memoria di compressione), e l'archivio resta leggibile da ogni 7-Zip.
+Con un solo blocco in volo (file medi, `-mx9`, LZMA puro) il match finder lavora su più
+thread con archivi identici: `-mx9` da 5,0 a 8,1 MB/s.
 
 ## Cosa rende Heptazip più veloce
 

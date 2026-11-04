@@ -7,7 +7,9 @@ grandezza, non un confronto al megabyte.
 | Metodo | Comando | Rapporto | Compressione | Decompressione | Quando |
 |---|---|---|---|---|---|
 | LZMA2 | `-mx5` (default) | 23,22% | 15,5 MB/s | 560 MB/s | archivi da conservare, compatibili con ogni 7-Zip |
-| LZMA2 | `-mx9` | 22,97% | 8 MB/s | ~150 MB/s | il rapporto massimo |
+| LZMA2 | `-mx9` | 22,97% | 8 MB/s | ~150 MB/s | il rapporto massimo compatibile con 7-Zip |
+| BWT | `-m0=bwt` | **22,41%** | 72 MB/s | 117 MB/s | testi, sorgenti, dati strutturati (solo Heptazip; webster 16% contro 20% di LZMA2) |
+| BWT | `-m0=bwt -mx3` | 22,85% | 107 MB/s | 233 MB/s | testi, più veloce |
 | brotli | `-m0=brotli -mx11` | 23,66% | 2,8 MB/s | 1,1 GB/s (20 thread) | si comprime una volta, si estrae molte volte |
 | brotli | `-m0=brotli -mx5` | 28,28% | 231 MB/s | ~2 GB/s (20 thread) | equilibrato |
 | zstd | `-m0=zstd -mx19` | 24,93% | 10 MB/s | ~1240 MB/s | estrazione velocissima |

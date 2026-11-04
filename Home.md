@@ -22,6 +22,7 @@ Windows con il motore di Heptazip.
 | Decompressione Deflate (1 thread) | **~800 MB/s** | ~300 MB/s |
 | Pesi AI BF16 (Qwen3-0.6B) | **66,3% in 1 s** | 70,2% in 90 s (LZMA2) |
 | Brotli `-mx11` nei `.7z` | **23,66%**, decompressione 1,2 GB/s | — |
+| BWT nei `.7z` (`-m0=bwt`, testi) | **22,41% a 72 MB/s** | — (LZMA2 `-mx9`: 22,97% a 4,5 MB/s) |
 | Estrazione e compressione di più folder `.7z` | **in parallelo** | sequenziale |
 
 ## Pagine

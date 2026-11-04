@@ -22,6 +22,7 @@ Heptazip engine.
 | Deflate decompression (1 thread) | **~800 MB/s** | ~300 MB/s |
 | BF16 AI weights (Qwen3-0.6B) | **66.3% in 1 s** | 70.2% in 90 s (LZMA2) |
 | Brotli `-mx11` in `.7z` | **23.66%**, decompression 1.2 GB/s | — |
+| BWT in `.7z` (`-m0=bwt`, text) | **22.41% at 72 MB/s** | — (LZMA2 `-mx9`: 22.97% at 4.5 MB/s) |
 | Extracting and compressing multiple `.7z` folders | **in parallel** | sequential |
 
 ## Pages

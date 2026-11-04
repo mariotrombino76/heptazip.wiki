@@ -43,6 +43,8 @@ thread con archivi identici: `-mx9` da 5,0 a 8,1 MB/s.
 - **Decoder Deflate** riscritto con le tecniche di libdeflate (2,7-3 volte 7-Zip).
 - **Folder `.7z` estratti e compressi in parallelo**, con archivi identici byte per byte.
 - **brotli e zstd** nei `.7z`, con frame compressi e decompressi in parallelo.
+- **BWT** (`-m0=bwt`, libbsc): per i testi batte LZMA2 `-mx9` di mezzo punto a 9 volte la
+  velocità (silesia 22,41% a 72 MB/s); sui binari resta meglio LZMA2.
 - **FLOAT**: un metodo per i pesi dei modelli AI (Huffman sugli esponenti, rANS a
   contesti per i GGUF quantizzati).
 - **LZMA2**: decoder assembly attivo di default, dal livello 5 blocchi pari al dizionario del livello

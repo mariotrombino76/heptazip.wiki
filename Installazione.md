@@ -11,8 +11,8 @@ da riga di comando si chiama `7zz`, come in 7-Zip.
 assembly:
 
 ```sh
-tar -xJf heptazip-26.05-m1-linux-x64.tar.xz
-sudo install -m 755 heptazip-26.05-m1-linux-x64/7zz /usr/local/bin/7zz
+tar -xJf heptazip-26.05-m2-linux-x64.tar.xz
+sudo install -m 755 heptazip-26.05-m2-linux-x64/7zz /usr/local/bin/7zz
 7zz                                 # banner e aiuto
 ```
 

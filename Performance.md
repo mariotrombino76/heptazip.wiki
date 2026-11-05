@@ -37,11 +37,26 @@ compression memory), and the archive still opens with any 7-Zip.
 With a single block in flight (medium files, `-mx9`, plain LZMA) the match finder runs on
 several threads with identical archives: `-mx9` from 5.0 to 8.1 MB/s.
 
+## Zip extraction (files in parallel)
+
+The files of a zip are independent streams: Heptazip decodes them on several threads and
+replays, in order, the same per-file results as the single-thread extraction
+(`-mpfd=off` disables it). Times of `7zz t` with 1 and 8 threads:
+
+| Archive (`-tzip -mx5`) | 1 thread | 8 threads |
+|---|---|---|
+| silesia (12 files, 203 MB) | 0.25 s | **0.13 s** |
+| 1285 files with AES-256 (110 MB) | 0.45 s | **0.13 s** |
+| 1200 source files (27 MB) | 0.021 s | **0.010 s** |
+
+With ZipCrypto the biggest file stays the limit (a serial byte cipher, ~156 MB/s).
+
 ## What makes Heptazip faster
 
 - **Parallel block Deflate**, compressed by libdeflate, in a single standard stream.
 - **Deflate decoder** rewritten with libdeflate's techniques (2.7-3 times 7-Zip).
-- **`.7z` folders extracted and compressed in parallel**, with byte-for-byte identical archives.
+- **`.7z` folders extracted and compressed in parallel**, with byte-for-byte identical archives;
+  **zip files extracted in parallel** with the same per-file results.
 - **brotli and zstd** in `.7z`, with frames compressed and decompressed in parallel.
 - **BWT** (`-m0=bwt`, libbsc): on text it beats LZMA2 `-mx9` by half a point at 9 times the
   speed (silesia 22.41% at 72 MB/s); for binaries LZMA2 stays better.

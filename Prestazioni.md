@@ -37,11 +37,26 @@ byte; a `-mx5` Heptazip usa dimensione parola 64, blocchi da 32 MiB e un diziona
 Con un solo blocco in volo (file medi, `-mx9`, LZMA puro) il match finder lavora su più
 thread con archivi identici: `-mx9` da 5,0 a 8,1 MB/s.
 
+## Estrazione zip (file in parallelo)
+
+I file di uno zip sono flussi indipendenti: Heptazip li decodifica su più thread e riproduce
+in ordine gli stessi risultati per file dell'estrazione a un thread (`-mpfd=off` la
+disattiva). Tempi di `7zz t` con 1 e 8 thread:
+
+| Archivio (`-tzip -mx5`) | 1 thread | 8 thread |
+|---|---|---|
+| silesia (12 file, 203 MB) | 0,25 s | **0,13 s** |
+| 1285 file con AES-256 (110 MB) | 0,45 s | **0,13 s** |
+| 1200 file sorgente (27 MB) | 0,021 s | **0,010 s** |
+
+Con ZipCrypto il limite resta il file più grande (cifrario seriale a byte, ~156 MB/s).
+
 ## Cosa rende Heptazip più veloce
 
 - **Deflate a blocchi in parallelo**, compressi da libdeflate, in un solo stream standard.
 - **Decoder Deflate** riscritto con le tecniche di libdeflate (2,7-3 volte 7-Zip).
-- **Folder `.7z` estratti e compressi in parallelo**, con archivi identici byte per byte.
+- **Folder `.7z` estratti e compressi in parallelo**, con archivi identici byte per byte;
+  **file degli zip estratti in parallelo** con gli stessi risultati per file.
 - **brotli e zstd** nei `.7z`, con frame compressi e decompressi in parallelo.
 - **BWT** (`-m0=bwt`, libbsc): per i testi batte LZMA2 `-mx9` di mezzo punto a 9 volte la
   velocità (silesia 22,41% a 72 MB/s); sui binari resta meglio LZMA2.

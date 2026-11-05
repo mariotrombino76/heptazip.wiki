@@ -11,7 +11,7 @@ covers only the most useful ones and those new in Heptazip.
 7zz a -m0=zstd -mx3 archive.7z data/     # very fast
 7zz a -m0=brotli -mx11 archive.7z data/  # excellent ratio, fast decompression
 7zz a archive.zip folder/                # zip (parallel Deflate)
-7zz a -tgzip -mx3 file.gz file           # fast gzip (820 MB/s on 20 threads)
+7zz a -tgzip -mx3 file.gz file           # fast gzip (790 MB/s on 20 threads)
 ```
 
 ## Extracting and checking

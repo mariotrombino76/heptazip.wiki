@@ -11,7 +11,7 @@ cose più utili e quelle nuove di Heptazip.
 7zz a -m0=zstd -mx3 archivio.7z dati/    # molto veloce
 7zz a -m0=brotli -mx11 archivio.7z dati/ # ottimo rapporto, decompressione veloce
 7zz a archivio.zip cartella/             # zip (Deflate in parallelo)
-7zz a -tgzip -mx3 file.gz file           # gzip veloce (820 MB/s su 20 thread)
+7zz a -tgzip -mx3 file.gz file           # gzip veloce (790 MB/s su 20 thread)
 ```
 
 ## Estrarre e controllare

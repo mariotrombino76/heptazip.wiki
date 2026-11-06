@@ -25,6 +25,24 @@ covers only the most useful ones and those new in Heptazip.
 7zz l -json archive.7z                   # list as JSON (for scripts)
 ```
 
+## Extracting a single file
+
+The path is the one shown by `7zz l`; several files can be given in a row.
+
+```sh
+7zz x archive.7z folder/sub/b.txt -odest/      # recreates the path: dest/folder/sub/b.txt
+7zz e archive.7z folder/sub/b.txt -odest/      # the file only: dest/b.txt
+7zz x archive.7z b.txt -r                      # by name, searched in every folder
+7zz x archive.7z '*.txt' -r                    # every .txt (the quotes stop the shell)
+7zz e -so archive.7z folder/a.txt              # contents to the screen or into a pipe
+```
+
+`.7z` archives are solid by default (files are compressed together in blocks): to extract
+one file the program decompresses its block from the start, so on large archives it can
+take longer than expected. If an archive is mostly used to extract single files, create it
+non-solid (`-ms=off`) or with small blocks (`-ms=64m`). In zip files each file is
+compressed on its own.
+
 ## Threads and parallelism
 
 - `-mmtN` limits the number of threads (default: all).

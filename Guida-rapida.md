@@ -25,6 +25,24 @@ cose più utili e quelle nuove di Heptazip.
 7zz l -json archivio.7z                  # elenco in JSON (per gli script)
 ```
 
+## Estrarre un solo file
+
+Il percorso è quello mostrato da `7zz l`; si possono indicare più file di seguito.
+
+```sh
+7zz x archivio.7z cartella/sub/b.txt -odest/   # ricrea il percorso: dest/cartella/sub/b.txt
+7zz e archivio.7z cartella/sub/b.txt -odest/   # solo il file: dest/b.txt
+7zz x archivio.7z b.txt -r                     # per nome, cercato in tutte le cartelle
+7zz x archivio.7z '*.txt' -r                   # tutti i .txt (le virgolette fermano la shell)
+7zz e -so archivio.7z cartella/a.txt           # contenuto a schermo o in una pipe
+```
+
+Gli archivi `.7z` sono solidi di default (i file sono compressi insieme a blocchi): per
+estrarre un file il programma decomprime il suo blocco dall'inizio, quindi su archivi grandi
+può volerci più del previsto. Se un archivio serve soprattutto per estrarre singoli file,
+conviene crearlo non solido (`-ms=off`) o con blocchi piccoli (`-ms=64m`). Negli zip ogni
+file è compresso da solo.
+
 ## Thread e parallelismo
 
 - `-mmtN` limita i thread (default: tutti).

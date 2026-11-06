@@ -12,8 +12,8 @@ quelli di 7-Zip.
 
 **Posso aprire con 7-Zip un archivio creato da Heptazip?**
 Sì, se usa i metodi standard (default LZMA2). Con `-m0=zstd`/`brotli` serve Heptazip o
-7-Zip-zstd; con FLOAT (automatico per i modelli AI) serve Heptazip: `-mf=off` lo
-disattiva.
+7-Zip-zstd; con `-m0=bwt` e con FLOAT (automatico per i modelli AI) serve Heptazip:
+`-mf=off` disattiva FLOAT. Il metodo di un archivio si legge con `7zz l -slt`.
 
 **Perché si chiamava Tensor7?**
 Era il nome iniziale; è cambiato il 2 novembre 2026 per non confonderlo con una

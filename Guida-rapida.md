@@ -58,6 +58,21 @@ file è compresso da solo.
 7zz a -mf=off modello.7z model.safetensors   # senza FLOAT: archivio apribile con 7-Zip
 ```
 
+## Immagini ISO
+
+Dalla versione successiva alla 26.05-m3 (oggi nel branch `develop`): 7-Zip legge le ISO,
+Heptazip le crea.
+
+```sh
+7zz a -tiso disco.iso cartella/                     # ISO 9660 con Joliet (Windows) e Rock Ridge (Linux, macOS)
+7zz a -tiso -mvol="DATI 2026" -snl disco.iso cartella/   # etichetta del volume; -snl conserva i link simbolici
+7zz a disco.iso altro.txt                           # aggiunge a una ISO esistente (la riscrive)
+7zz a -tiso -mjoliet=off disco.iso cartella/        # senza Joliet;  -mrr=off: senza Rock Ridge
+```
+
+File oltre 4 GB ammessi; l'etichetta accetta maiuscole, cifre, `_` e spazio (32 caratteri);
+dalla GUI basta scegliere `Iso` come formato. Non si creano ISO avviabili né UDF.
+
 ## Aiuto integrato
 
 ```sh

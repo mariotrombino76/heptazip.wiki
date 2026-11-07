@@ -6,8 +6,8 @@
 
 **Heptazip** è un fork moderno e ad alte prestazioni di [7-Zip](https://www.7-zip.org)
 26.05 di Igor Pavlov: stessi comandi e stessi archivi, ma più veloce, parallelo dove
-7-Zip non lo è, con metodi nuovi (zstd, brotli, FLOAT per i modelli AI) e una GUI per
-Windows con il motore di Heptazip.
+7-Zip non lo è, con metodi nuovi (zstd, brotli, FLOAT per i modelli AI), la creazione di immagini ISO e
+una GUI per Windows con il motore di Heptazip.
 
 > Heptazip non è un prodotto ufficiale di 7-Zip. Gli archivi `.7z` con i metodi
 > standard (LZMA, LZMA2, PPMd, BZip2, Deflate) si aprono con qualunque 7-Zip.

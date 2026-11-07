@@ -15,6 +15,11 @@ Sì, se usa i metodi standard (default LZMA2). Con `-m0=zstd`/`brotli` serve Hep
 7-Zip-zstd; con `-m0=bwt` e con FLOAT (automatico per i modelli AI) serve Heptazip:
 `-mf=off` disattiva FLOAT. Il metodo di un archivio si legge con `7zz l -slt`.
 
+**Posso creare una ISO?**
+Sì, da `develop` (sarà nella release dopo la 26.05-m3): `7zz a -tiso disco.iso cartella/`,
+o `Iso` nel formato del dialogo Aggiungi. ISO 9660 con Joliet e Rock Ridge, montabile su
+Windows, Linux e macOS; non avviabile. Vedi [[Guida-rapida]].
+
 **Perché si chiamava Tensor7?**
 Era il nome iniziale; è cambiato il 2 novembre 2026 per non confonderlo con una
 società omonima.

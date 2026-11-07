@@ -58,6 +58,22 @@ compressed on its own.
 7zz a -mf=off model.7z model.safetensors     # without FLOAT: archive opens with 7-Zip
 ```
 
+## ISO images
+
+Since the version after 26.05-m3 (today in the `develop` branch): 7-Zip reads ISOs,
+Heptazip creates them.
+
+```sh
+7zz a -tiso disc.iso folder/                        # ISO 9660 with Joliet (Windows) and Rock Ridge (Linux, macOS)
+7zz a -tiso -mvol="DATA 2026" -snl disc.iso folder/     # volume label; -snl keeps symbolic links
+7zz a disc.iso other.txt                            # adds to an existing ISO (rewrites it)
+7zz a -tiso -mjoliet=off disc.iso folder/           # without Joliet;  -mrr=off: without Rock Ridge
+```
+
+Files over 4 GB are allowed; the label accepts upper-case letters, digits, `_` and space
+(32 characters); from the GUI just pick `Iso` as the format. Bootable ISOs and UDF are not
+created.
+
 ## Built-in help
 
 ```sh

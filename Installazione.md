@@ -11,8 +11,8 @@ da riga di comando si chiama `7zz`, come in 7-Zip.
 assembly:
 
 ```sh
-tar -xJf heptazip-26.05-m2-linux-x64.tar.xz
-sudo install -m 755 heptazip-26.05-m2-linux-x64/7zz /usr/local/bin/7zz
+tar -xJf heptazip-26.05-m3-linux-x64.tar.xz
+sudo install -m 755 heptazip-26.05-m3-linux-x64/7zz /usr/local/bin/7zz
 7zz                                 # banner e aiuto
 ```
 
@@ -43,9 +43,13 @@ Per usare Heptazip dai gestori di archivi del desktop vedi [[Compatibilità]].
 1. Scarica `heptazip-<versione>-windows-x64.zip` dalle [release](https://github.com/mariotrombino76/heptazip/releases/latest).
 2. Estrai lo zip in una cartella: `7zFM.exe` (file manager), `7zG.exe` (finestre di
    compressione), `7z.exe` (riga di comando), `7z.dll` (codec), `7-zip.dll` (menu di
-   Explorer) e `7zz.exe` (a sé stante). Tutti i file devono restare nella stessa cartella.
+   Explorer), `7zz.exe` (a sé stante) e la cartella `Lang` con le lingue dell'interfaccia.
+   Tutti i file devono restare nella stessa cartella.
 3. Avvia `7zFM.exe`. Gli eseguibili non sono firmati: Windows SmartScreen chiede
    conferma ("Ulteriori informazioni" → "Esegui comunque").
+
+7zFM e 7zG partono nella lingua di Windows (dalla 26.05-m3; le 92 lingue di 7-Zip, con le
+voci nuove di Heptazip in italiano e inglese); si cambia da Strumenti > Opzioni > Lingua.
 
 Non serve installazione e Heptazip convive con 7-Zip installato: impostazioni, codec,
 associazioni dei file ed estensione di Explorer sono separati.

@@ -67,6 +67,5 @@ compressed on its own.
 ```
 
 The help of `7zz` without arguments lists the fork's methods (`-m0=` ZSTD, BROTLI, BWT,
-FLOAT) and the `-mpfc`/`-mpfd` parameters from the release after 26.05-m2 (in the sources
-since 6 November 2026); the 26.05-m2 packages still show the 7-Zip help plus `-json`.
-`7zz i` lists the methods in every version.
+FLOAT) and the `-mpfc`/`-mpfd` parameters since 26.05-m3; up to 26.05-m2 it shows the
+7-Zip help plus `-json`. `7zz i` lists the methods in every version.

@@ -67,6 +67,5 @@ file è compresso da solo.
 ```
 
 L'aiuto di `7zz` senza argomenti elenca i metodi del fork (`-m0=` ZSTD, BROTLI, BWT, FLOAT)
-e i parametri `-mpfc`/`-mpfd` dalla versione successiva alla 26.05-m2 (nei sorgenti dal
-6 novembre 2026); i pacchetti della 26.05-m2 mostrano ancora l'aiuto di 7-Zip più `-json`.
-`7zz i` elenca i metodi in ogni versione.
+e i parametri `-mpfc`/`-mpfd` dalla 26.05-m3; fino alla 26.05-m2 mostra l'aiuto di 7-Zip più
+`-json`. `7zz i` elenca i metodi in ogni versione.

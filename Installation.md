@@ -11,8 +11,8 @@ program is called `7zz`, as in 7-Zip.
 assembly routines:
 
 ```sh
-tar -xJf heptazip-26.05-m2-linux-x64.tar.xz
-sudo install -m 755 heptazip-26.05-m2-linux-x64/7zz /usr/local/bin/7zz
+tar -xJf heptazip-26.05-m3-linux-x64.tar.xz
+sudo install -m 755 heptazip-26.05-m3-linux-x64/7zz /usr/local/bin/7zz
 7zz                                 # banner and help
 ```
 
@@ -43,9 +43,13 @@ To use Heptazip from desktop archive managers, see [[Compatibility]].
 1. Download `heptazip-<version>-windows-x64.zip` from the [releases](https://github.com/mariotrombino76/heptazip/releases/latest).
 2. Extract the zip into a folder: `7zFM.exe` (file manager), `7zG.exe` (compression
    dialogs), `7z.exe` (command line), `7z.dll` (codecs), `7-zip.dll` (Explorer
-   menu) and the standalone `7zz.exe`. All files must stay in the same folder.
+   menu), the standalone `7zz.exe` and the `Lang` folder with the GUI languages. All
+   files must stay in the same folder.
 3. Run `7zFM.exe`. The executables are not signed: Windows SmartScreen asks for
    confirmation ("More info" → "Run anyway").
+
+7zFM and 7zG start in the Windows language (since 26.05-m3; the 92 languages of 7-Zip,
+with Heptazip's new entries in English and Italian); Tools > Options > Language changes it.
 
 No installation is needed, and Heptazip coexists with an installed 7-Zip: settings,
 codecs, file associations and the Explorer extension are kept separate.

@@ -70,9 +70,27 @@ Heptazip creates them.
 7zz a -tiso -mjoliet=off disc.iso folder/           # without Joliet;  -mrr=off: without Rock Ridge
 ```
 
-Files over 4 GB are allowed; the label accepts upper-case letters, digits, `_` and space
-(32 characters); from the GUI just pick `Iso` as the format. Bootable ISOs and UDF are not
-created.
+Files over 4 GB are allowed; the label accepts printable ASCII (32 characters, case kept);
+from the GUI just pick `Iso` as the format. UDF is not written.
+
+**Bootable ISOs** (BIOS and UEFI, from USB sticks too). Paths are the ones inside the image:
+run the command from the directory that becomes the root. Example with an extracted live
+system (`7zz x live.iso`, then remove the `[BOOT]` folder):
+
+```sh
+cd live/
+7zz a -tiso ../new.iso -mboot=isolinux/isolinux.bin -mefi=boot/grub/efi.img \
+    -mcatalog=isolinux/boot.cat -mmbr=isolinux/isohdpfx.bin -mvol="LIVE" .
+```
+
+`-mboot=` is the BIOS image (isolinux.bin, or GRUB's `eltorito.img`; the boot info table is
+written automatically), `-mefi=` the UEFI image (the FAT file with `EFI/BOOT/BOOTX64.EFI`),
+`-mcatalog=` the catalog file (default `boot.catalog`; if it already exists, like the old
+catalog of the live system, it is replaced), `-mmbr=` the MBR boot code for USB sticks
+(syslinux's `isohdpfx.bin`: every live system ships it). Without `-mmbr` only UEFI boots from
+a stick; `-mhybrid=off` drops the MBR altogether. Rewriting a bootable ISO (`7zz a live.iso
+other.txt`) keeps the boot; `7zz d live.iso "[BOOT]/2-Boot-NoEmul.img"` drops an entry.
+Tested with Alpine Linux in QEMU (SeaBIOS and OVMF, from CD and from a USB disk).
 
 ## Built-in help
 

@@ -18,7 +18,8 @@ Heptazip: `-mf=off` disables FLOAT. The method of an archive is shown by `7zz l 
 **Can I create an ISO?**
 Yes, from `develop` (it will be in the release after 26.05-m3): `7zz a -tiso disc.iso folder/`,
 or `Iso` as the format in the Add dialog. ISO 9660 with Joliet and Rock Ridge, mountable on
-Windows, Linux and macOS; not bootable. See [[Quick-start]].
+Windows, Linux and macOS; bootable under BIOS and UEFI with `-mboot=`/`-mefi=` (from USB
+sticks too, with `-mmbr=`). See [[Quick-start]].
 
 **Why was it called Tensor7?**
 That was the original name; it was changed on 2 November 2026 to avoid confusion with

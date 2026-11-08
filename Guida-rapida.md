@@ -70,8 +70,27 @@ Heptazip le crea.
 7zz a -tiso -mjoliet=off disco.iso cartella/        # senza Joliet;  -mrr=off: senza Rock Ridge
 ```
 
-File oltre 4 GB ammessi; l'etichetta accetta maiuscole, cifre, `_` e spazio (32 caratteri);
-dalla GUI basta scegliere `Iso` come formato. Non si creano ISO avviabili né UDF.
+File oltre 4 GB ammessi; l'etichetta accetta ASCII stampabile (32 caratteri, maiuscole e
+minuscole conservate); dalla GUI basta scegliere `Iso` come formato. Non si scrive UDF.
+
+**ISO avviabili** (BIOS e UEFI, anche da chiavetta). I percorsi sono quelli dentro
+l'immagine: lanciare il comando dalla directory che diventa la radice. Esempio con una live
+estratta (`7zz x live.iso`, poi togliere la cartella `[BOOT]`):
+
+```sh
+cd live/
+7zz a -tiso ../nuova.iso -mboot=isolinux/isolinux.bin -mefi=boot/grub/efi.img \
+    -mcatalog=isolinux/boot.cat -mmbr=isolinux/isohdpfx.bin -mvol="LIVE" .
+```
+
+`-mboot=` è l'immagine BIOS (isolinux.bin, o `eltorito.img` di GRUB; la boot info table
+viene scritta da sola), `-mefi=` l'immagine UEFI (il file FAT con `EFI/BOOT/BOOTX64.EFI`),
+`-mcatalog=` il file del catalogo (predefinito `boot.catalog`; se esiste già, come il vecchio
+catalogo della live, viene sostituito), `-mmbr=` il codice di avvio dell'MBR per le chiavette
+(`isohdpfx.bin` di syslinux: ogni live lo porta con sé). Senza `-mmbr` da chiavetta parte solo
+l'UEFI; `-mhybrid=off` toglie del tutto l'MBR. Riscrivere una ISO avviabile (`7zz a live.iso
+altro.txt`) conserva l'avvio; `7zz d live.iso "[BOOT]/2-Boot-NoEmul.img"` toglie una voce.
+Collaudato con Alpine Linux in QEMU (SeaBIOS e OVMF, da CD e da disco USB).
 
 ## Aiuto integrato
 
